@@ -1,0 +1,609 @@
+/* Homepage layout. The shared palette and component styles are in design.css. */
+.gtcc-home {
+    --home-ink: var(--gtcc-ink);
+    --home-muted: var(--gtcc-muted);
+    --home-blue: var(--gtcc-blue);
+    --home-surface: var(--gtcc-panel);
+    --home-feature: var(--gtcc-feature);
+    --home-card: var(--gtcc-bg);
+    --home-border: var(--gtcc-border);
+    --home-shadow: var(--gtcc-shadow);
+    --home-radius: var(--gtcc-radius);
+    --home-gutter: var(--gtcc-gutter);
+    --home-gap: var(--gtcc-gap);
+    --home-space: clamp(3.5rem, 6.75vw, 6rem);
+    --home-hero-finish: var(--gtcc-hero);
+    --home-quick-blue: var(--gtcc-quick-blue);
+    --home-quick-mint: var(--gtcc-quick-mint);
+    --home-quick-lilac: var(--gtcc-quick-lilac);
+    --home-quick-peach: var(--gtcc-quick-peach);
+    position: relative;
+    isolation: isolate;
+    background: var(--home-surface);
+    color: var(--home-ink);
+    line-height: 1.65;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+}
+
+.gtcc-home > div > section,
+.gtcc-home[data-gtcc-home-flow] > section {
+    margin: 0;
+    padding: var(--home-space) 0;
+    background: transparent;
+    scroll-margin-top: 5.5rem;
+}
+
+.gtcc-home > div > section > .container,
+.gtcc-home[data-gtcc-home-flow] > section > .container {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 1280px;
+    margin-inline: auto;
+    padding-inline: var(--home-gutter);
+}
+
+.gtcc-home h2 {
+    margin: 0 0 1rem;
+    color: var(--home-ink);
+    font-size: clamp(1.7rem, 3.6vw, 2.9rem);
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: -.035em;
+}
+
+.gtcc-home :is(h3, h4, strong) { color: var(--home-ink); }
+.gtcc-home p { color: var(--home-muted); }
+.gtcc-home a:focus-visible,
+.gtcc-home button:focus-visible,
+.gtcc-home input:focus-visible {
+    outline: 2px solid var(--home-blue);
+    outline-offset: 3px;
+}
+.gtcc-home :is(a, button, input) { -webkit-tap-highlight-color: #93c5fd40; }
+
+/* Two-column banner with room for the longest original slide. */
+.gtcc-home .gtcc-home-hero {
+    padding-block: clamp(1rem, 3vw, 2.75rem) clamp(.85rem, 1.7vw, 1.4rem);
+    padding-inline: var(--home-gutter);
+}
+
+.gtcc-home .gtcc-home-hero > [data-hero-slider],
+.gtcc-home[data-gtcc-home-flow] > [data-hero-slider] {
+    --hero-inset: clamp(1.6rem, 5vw, 4.5rem);
+    --hero-art-width: min(39%, 29rem);
+    display: block;
+    position: relative;
+    isolation: isolate;
+    width: min(100%, 1184px);
+    height: auto;
+    min-height: 0;
+    max-height: none;
+    margin-inline: auto;
+    padding: 0 0 4.6rem;
+    border: 1px solid var(--home-border);
+    border-radius: clamp(1.3rem, 2.7vw, 2.5rem);
+    overflow: hidden;
+    background: var(--home-hero-finish);
+    box-shadow: var(--home-shadow);
+    color: var(--home-ink);
+}
+
+/* Headquarters retains its fixed banner, consultation panel and generated section order. */
+.gtcc-home[data-gtcc-home-flow] > [data-hero-slider] {
+    width: min(calc(100% - 2 * var(--home-gutter)), 1184px);
+    margin-block: clamp(1rem, 3vw, 2.75rem) 1.25rem;
+    padding: 0;
+    background: var(--home-hero-finish) !important;
+}
+
+.gtcc-home[data-gtcc-home-flow] > [data-hero-slider]::before,
+.gtcc-home[data-gtcc-home-flow] > [data-hero-slider]::after { display: none; }
+
+.gtcc-home[data-gtcc-home-flow] > [data-hero-slider] [data-hero-track] {
+    padding-inline: var(--hero-inset);
+    border-radius: inherit !important;
+}
+
+.gtcc-home[data-gtcc-home-flow] > [data-hero-slider] [data-hero-slide]:first-child {
+    min-height: clamp(22rem, 38vw, 33rem) !important;
+    padding-block: clamp(2rem, 5vw, 4.25rem) !important;
+    background: transparent !important;
+    border-radius: 0;
+}
+
+.gtcc-home[data-gtcc-home-flow] [data-hero-slide] .container {
+    width: 100%;
+    max-width: none;
+    padding: 0;
+}
+
+.gtcc-home[data-gtcc-home-flow] .hero-consult-panel {
+    border-color: var(--home-border);
+    border-radius: var(--home-radius);
+    background: var(--home-card);
+    color: var(--home-ink);
+    backdrop-filter: none;
+    box-shadow: var(--home-shadow);
+}
+
+.gtcc-home[data-gtcc-home-flow] .hero-consult-panel :is(span, small) { color: var(--home-muted); }
+.gtcc-home[data-gtcc-home-flow] .hero-consult-panel hr { border-color: var(--home-border); }
+.gtcc-home[data-gtcc-home-flow] > :is(.quick-links, .generated-conversion-section, #programs, #support, #news, #about, .stats) {
+    background: var(--home-surface) !important;
+}
+
+.gtcc-home[data-gtcc-home-flow] :is(.conversion-card, .scholarship-mini-grid article) {
+    border-color: var(--home-border);
+    border-radius: var(--home-radius);
+    background: var(--home-card);
+    box-shadow: var(--home-shadow);
+}
+
+.gtcc-home [data-hero-slider]::before,
+.gtcc-home [data-hero-slider]::after,
+.gtcc-home [data-hero-slider] > .hero-bg-image {
+    content: "";
+    position: absolute;
+    inset: calc(50% - 1rem) var(--hero-inset) auto auto;
+    width: var(--hero-art-width);
+    aspect-ratio: 1.43;
+    border-radius: clamp(1.15rem, 2.25vw, 2rem);
+    box-sizing: border-box;
+    transform: translateY(-50%);
+    pointer-events: none;
+}
+
+.gtcc-home [data-hero-slider]::before {
+    z-index: -1;
+    border: 1px solid #fff9;
+    background: linear-gradient(135deg, #fff9, #ded8fc7a 60%, #fbd5cfa6);
+    box-shadow: 0 14px 42px #6863aa21;
+    transform: translate(5%, -53%) rotate(8deg);
+}
+
+.gtcc-home [data-hero-slider]::after {
+    z-index: -1;
+    border: 1px solid #fff9;
+    background: linear-gradient(155deg, #ffffff8f, #ffffff10 53%),
+                radial-gradient(ellipse at 64% 33%, #fde1cd, transparent 53%), #d7e1f9;
+    transform: translate(-5%, -47%) rotate(-7deg);
+}
+
+.gtcc-home [data-hero-slider] > .hero-bg-image {
+    z-index: 1;
+    border: 1px solid #ffffff90;
+    background-color: #203152;
+    background-position: center;
+    background-size: cover;
+    box-shadow: 0 16px 42px #263b712b;
+    opacity: 1;
+}
+
+.gtcc-home [data-hero-slider] > .hero-bg-image + div { display: none; }
+
+.gtcc-home [data-hero-slider]:not(:has(.hero-bg-image))::after {
+    z-index: 1;
+    background:
+        radial-gradient(circle at 28% 30%, #fff 0 .15rem, transparent .19rem),
+        radial-gradient(circle at 78% 28%, #fff 0 .21rem, transparent .25rem),
+        radial-gradient(circle at 69% 76%, #fff 0 .15rem, transparent .19rem),
+        repeating-radial-gradient(ellipse at 48% 53%, transparent 0 11.4%, #fff7 11.6% 11.85%, transparent 12% 16%),
+        radial-gradient(ellipse at 24% 23%, #e0f2fe, transparent 54%),
+        linear-gradient(138deg, #7ec3ed, #a1a8e7 63%, #eeb9c4);
+    box-shadow: 0 16px 42px #263b7124;
+    transform: translateY(-50%);
+}
+
+.gtcc-home [data-hero-slider] [data-hero-track] {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    width: 100%;
+    height: auto !important; /* Legacy scripts set a measured inline height. */
+    min-height: clamp(26rem, 48vh, 34rem);
+    margin-inline: auto;
+    padding-inline: var(--hero-inset) calc(var(--hero-art-width) + var(--hero-inset) + clamp(1.5rem, 4vw, 3.5rem));
+    box-sizing: border-box;
+    overflow: visible;
+    box-shadow: none;
+}
+
+.gtcc-home [data-hero-slider] [data-hero-slide] {
+    grid-area: 1 / 1;
+    position: relative;
+    inset: auto;
+    display: grid;
+    place-content: center start;
+    width: auto;
+    min-width: 0;
+    min-height: 0;
+    margin: 0;
+    padding: 2.75rem 0 .6rem;
+    background: transparent;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: none;
+}
+
+.gtcc-home [data-hero-slider] [data-hero-slide].is-active {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+.gtcc-home [data-hero-slide] > div:first-child {
+    width: min(100%, 38rem);
+    margin: 0;
+    padding: 0;
+}
+
+.gtcc-home [data-hero-slide] :is(.badge, div > span:first-child) {
+    display: inline-block;
+    padding: .33rem .8rem;
+    border: 1px solid var(--home-border);
+    border-radius: 100px;
+    background: var(--home-quick-blue);
+    color: var(--home-blue);
+    font-size: .78rem;
+    font-weight: 700;
+}
+
+.gtcc-home [data-hero-slide] h1 {
+    margin: .85rem 0 0;
+    color: var(--home-ink);
+    font-size: clamp(2.15rem, 4.15vw, 3.85rem);
+    font-weight: 820;
+    line-height: 1.1;
+    letter-spacing: -.055em;
+    filter: none;
+    text-shadow: none;
+    text-wrap: balance;
+}
+
+.gtcc-home [data-hero-slide] h1 span { color: inherit; }
+.gtcc-home [data-hero-slide] p {
+    max-width: 33rem;
+    margin: 1rem 0 0;
+    color: var(--home-muted);
+    font-size: clamp(.95rem, 1.35vw, 1.1rem);
+    font-weight: 500;
+    filter: none;
+    text-shadow: none;
+}
+
+.gtcc-home [data-hero-slide] div:has(> a) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .65rem;
+    margin-top: 1.2rem;
+    padding: 0;
+}
+
+.gtcc-home [data-hero-slide] a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.8rem;
+    padding: .7rem 1.25rem;
+    border: 1px solid transparent;
+    border-radius: 100px;
+    background: var(--gtcc-action);
+    color: #fff;
+    box-shadow: none;
+    font-size: .95rem;
+    font-weight: 700;
+    transform: none;
+}
+
+.gtcc-home [data-hero-slide] a:hover { background: var(--gtcc-action-hover); }
+.gtcc-home [data-hero-slide] a + a {
+    border-color: var(--home-border);
+    background: var(--home-card);
+    color: var(--home-ink);
+}
+.gtcc-home [data-hero-slide] a + a:hover { background: var(--home-quick-blue); }
+.gtcc-home [data-hero-slide] a.btn.ghost {
+    border-color: var(--home-border);
+    background: var(--home-card);
+    color: var(--home-ink);
+}
+.gtcc-home [data-hero-slide] a.btn.ghost:hover { background: var(--home-quick-blue); }
+
+.gtcc-home [data-hero-slider] .hero-slider__controls { display: contents; }
+.gtcc-home [data-hero-slider] :is([data-hero-prev], [data-hero-next]) {
+    position: absolute;
+    z-index: 3;
+    top: auto;
+    bottom: 1.45rem;
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    padding: 0;
+    border: 1px solid var(--home-border);
+    border-radius: 50%;
+    background: var(--home-card);
+    color: var(--home-ink);
+    font-size: .95rem;
+    transform: none;
+    cursor: pointer;
+}
+.gtcc-home [data-hero-slider] :is([data-hero-prev], [data-hero-next]):hover { background: var(--home-quick-blue); }
+.gtcc-home [data-hero-slider] :is([data-hero-prev], [data-hero-next]) svg { width: 1.13rem; height: 1.13rem; }
+.gtcc-home [data-hero-prev] { left: var(--hero-inset); right: auto; }
+.gtcc-home [data-hero-next] { left: calc(var(--hero-inset) + 3rem); right: auto; }
+.gtcc-home [data-hero-slider] div:has(> [data-hero-dot]) {
+    position: absolute;
+    z-index: 3;
+    inset: auto auto 1.7rem calc(var(--hero-inset) + 6rem);
+    display: flex;
+    align-items: center;
+    gap: .35rem;
+    width: max-content;
+    transform: none;
+}
+.gtcc-home [data-hero-slider] [data-hero-dot] {
+    display: grid;
+    place-items: center;
+    width: 1.3rem;
+    height: 2rem;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+    transform: none;
+}
+.gtcc-home [data-hero-dot]::before {
+    content: "";
+    width: .45rem;
+    height: .45rem;
+    border-radius: 100px;
+    background: var(--home-muted);
+    opacity: .66;
+}
+.gtcc-home [data-hero-dot].is-active::before {
+    width: 1.1rem;
+    background: var(--home-blue);
+    opacity: 1;
+}
+
+/* Four solid color entry points, with quieter surfaces for the longer sections. */
+.gtcc-home .gtcc-home-quick > section { padding: 0 0 clamp(1.75rem, 4vw, 3.75rem); }
+.gtcc-home .gtcc-home-about,
+.gtcc-home .gtcc-home-support { background: var(--home-card); }
+.gtcc-home .gtcc-home-about > section { padding-top: var(--home-space); }
+.gtcc-home .reveal { opacity: 1; transform: none; }
+
+.gtcc-home :is(.gtcc-home-quick .container:has(> a), .gtcc-home-quick .container > div, .quick-links .container:has(> a),
+               #programs .container > :is(.program-grid, div:has(> article))) {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--home-gap);
+}
+
+.gtcc-home :is(.gtcc-home-quick, .quick-links) a,
+.gtcc-home :is(#programs article, .gtcc-home-features .bento-card,
+               #admissions .container > *, #news .news-card, #support :is(.support-list > li, .bento-card, .support-cta)) {
+    box-sizing: border-box;
+    min-width: 0;
+    padding: clamp(1rem, 2.6vw, 2rem);
+    border: 1px solid var(--home-border);
+    border-radius: var(--home-radius);
+    background: var(--home-card);
+    box-shadow: var(--home-shadow);
+    color: var(--home-ink);
+    transition: box-shadow .2s ease, border-color .2s ease;
+}
+
+.gtcc-home :is(.gtcc-home-quick, .quick-links) a,
+.gtcc-home #programs article {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: .75rem;
+    margin: 0;
+    text-decoration: none;
+}
+.gtcc-home :is(.gtcc-home-quick a, .quick-links a, #programs article):hover {
+    border-color: #7c91bf;
+    box-shadow: 0 8px 22px #29365b17;
+}
+.gtcc-home :is(.gtcc-home-quick, .quick-links) a {
+    position: relative;
+    min-height: clamp(8.5rem, 13vw, 11rem);
+    padding: clamp(.95rem, 2vw, 1.5rem);
+    background: var(--home-quick-blue);
+    border-color: transparent;
+    box-shadow: none;
+    backdrop-filter: none;
+    justify-content: space-between;
+    transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+}
+.gtcc-home :is(.gtcc-home-quick, .quick-links) a:nth-child(2) { background: var(--home-quick-mint); }
+.gtcc-home :is(.gtcc-home-quick, .quick-links) a:nth-child(3) { background: var(--home-quick-lilac); }
+.gtcc-home :is(.gtcc-home-quick, .quick-links) a:nth-child(4) { background: var(--home-quick-peach); }
+.gtcc-home :is(.gtcc-home-quick, .quick-links) a::after {
+    content: "";
+    position: absolute;
+    top: 1.4rem;
+    right: 1.5rem;
+    width: .44rem;
+    height: .44rem;
+    border: solid var(--home-muted);
+    border-width: 1.5px 1.5px 0 0;
+    transform: rotate(45deg);
+}
+.gtcc-home :is(.gtcc-home-quick, .quick-links) a:hover { transform: translateY(-3px); }
+.gtcc-home .gtcc-home-quick a > :first-child {
+    display: grid;
+    place-items: center;
+    width: 2.65rem;
+    height: 2.65rem;
+    border-radius: .8rem;
+    background: var(--home-card);
+    color: var(--home-blue);
+    font-size: 1.2rem;
+}
+.gtcc-home :is(.gtcc-home-quick, .quick-links) :is(h3, strong) { margin: 0; font-size: clamp(.98rem, 1.6vw, 1.19rem); font-weight: 780; }
+.gtcc-home :is(.gtcc-home-quick, .quick-links) p { margin: .25rem 0 0; font-size: .88rem; line-height: 1.45; }
+.gtcc-home[data-gtcc-home-flow] .quick-links a {
+    justify-content: end;
+    min-height: 8rem;
+    padding-inline-end: 2rem;
+    border-radius: var(--home-radius);
+}
+.gtcc-home #programs article { min-height: 11.5rem; }
+.gtcc-home #programs article:hover { transform: none; }
+.gtcc-home #programs article :is(h3, p) { margin: 0; }
+.gtcc-home #programs article h3 { font-size: 1.23rem; font-weight: 750; }
+.gtcc-home #programs :is(.section-heading, .container > div:has(h2)) { margin-bottom: 1.5rem; }
+.gtcc-home :is(#programs article, #about) a { color: var(--home-blue); font-weight: 750; }
+.gtcc-home #programs article a { margin-top: auto; }
+
+/* Intro, support and supplemental sections keep each campus's content blocks. */
+.gtcc-home :is(#about, #support) :is(.container.split, .container > .grid),
+.gtcc-home #admissions .split,
+.gtcc-home .gtcc-home-features > section:not([id]) .container > .grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: center;
+    gap: clamp(1.5rem, 4vw, 3.5rem);
+}
+.gtcc-home :is(#about, #support) :is(.container.split, .container > .grid) > * { min-width: 0; }
+.gtcc-home #about :is(.feature-list li, .container ul li) { color: var(--home-muted); }
+.gtcc-home #support .support-list { display: grid; gap: .75rem; padding: 0; }
+.gtcc-home #support .support-list > li { display: grid; gap: .2rem; }
+.gtcc-home #support .support-list span { color: var(--home-muted); }
+
+.gtcc-home .gtcc-home-features { background: var(--home-feature); }
+.gtcc-home .gtcc-home-features > section { padding-block: clamp(2.5rem, 5vw, 4.75rem); }
+.gtcc-home .gtcc-home-features > section:not([id]) .container > .grid {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    align-items: stretch;
+    gap: var(--home-gap);
+}
+.gtcc-home #admissions .split { align-items: stretch; gap: var(--home-gap); }
+.gtcc-home #news { padding-top: 0; }
+.gtcc-home #news .news-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--home-gap);
+}
+.gtcc-home #news time { color: var(--home-muted); }
+.gtcc-home #news .tag { color: #1e40af; background: #dbeafe; }
+.gtcc-home #admissions .info-list > div { border-color: var(--home-border); }
+
+.gtcc-home [data-about-track] {
+    position: relative;
+    width: 100%;
+    min-height: 0;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    border-radius: var(--home-radius);
+    background: #172554;
+}
+.gtcc-home [data-about-track] [data-about-slide] {
+    display: none;
+    position: absolute;
+    inset: 0;
+    margin: 0;
+}
+.gtcc-home [data-about-track] [data-about-slide].is-active { display: block; }
+.gtcc-home [data-about-slide] img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.gtcc-home [data-about-slide] > div:has(> figcaption) {
+    position: absolute;
+    inset: auto 0 0;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: none;
+    backdrop-filter: none;
+}
+.gtcc-home [data-about-slide] figcaption {
+    position: absolute;
+    inset: auto 0 0;
+    padding: .85rem 1rem 2.2rem;
+    background: linear-gradient(transparent, #0b162be8 26%);
+    color: #fff;
+    font-size: .92rem;
+}
+.gtcc-home [data-about-dots] { bottom: .55rem; }
+
+.gtcc-home [data-video-track] {
+    position: relative;
+    width: 100%;
+    height: auto !important; /* Match the responsive iframe when the legacy slider measures it. */
+    aspect-ratio: 16 / 9;
+    border-radius: 1rem;
+    background: #172554;
+    overflow: hidden;
+}
+.gtcc-home [data-video-track] [data-video-slide] {
+    display: none;
+    position: absolute;
+    inset: 0;
+}
+.gtcc-home [data-video-track] [data-video-slide].is-active {
+    display: block;
+    visibility: visible;
+    opacity: 1;
+}
+.gtcc-home [data-video-slide] iframe { display: block; width: 100%; height: 100%; border: 0; }
+
+@media (max-width: 900px) {
+    .gtcc-home .gtcc-home-hero > [data-hero-slider] {
+        --hero-inset: clamp(1.15rem, 5vw, 2.75rem);
+        --hero-art-width: min(79%, 27rem);
+        padding-bottom: 4.25rem;
+    }
+    .gtcc-home [data-hero-slider]::before,
+    .gtcc-home [data-hero-slider]::after,
+    .gtcc-home [data-hero-slider] > .hero-bg-image {
+        inset: auto auto 4.8rem 50%;
+        aspect-ratio: 1.82;
+        transform: translateX(-50%);
+    }
+    .gtcc-home [data-hero-slider]::before { transform: translateX(-47%) rotate(6deg); }
+    .gtcc-home [data-hero-slider]::after { transform: translateX(-54%) rotate(-6deg); }
+    .gtcc-home [data-hero-slider]:not(:has(.hero-bg-image))::after { transform: translateX(-50%); }
+    .gtcc-home [data-hero-slider] [data-hero-track] {
+        min-height: 0;
+        padding-inline: var(--hero-inset);
+    }
+    .gtcc-home [data-hero-slider] [data-hero-slide] {
+        padding-block: 2rem calc(clamp(8rem, 44vw, 15.4rem) + 1.8rem);
+    }
+    .gtcc-home [data-hero-slider] h1 { font-size: clamp(1.88rem, 6.1vw, 3.4rem); }
+    .gtcc-home [data-hero-slider] :is([data-hero-prev], [data-hero-next]) { bottom: 1.15rem; }
+    .gtcc-home [data-hero-slider] div:has(> [data-hero-dot]) { bottom: 1.4rem; }
+    .gtcc-home[data-gtcc-home-flow] > [data-hero-slider] { --hero-inset: clamp(1.15rem, 5vw, 2.75rem); }
+    .gtcc-home[data-gtcc-home-flow] [data-hero-slide] .container { gap: 1.2rem; }
+    .gtcc-home :is(.gtcc-home-quick .container:has(> a), .gtcc-home-quick .container > div, .quick-links .container:has(> a),
+                   #programs .container > :is(.program-grid, div:has(> article))) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .gtcc-home :is(#about, #support) :is(.container.split, .container > .grid),
+    .gtcc-home #admissions .split,
+    .gtcc-home #news .news-grid,
+    .gtcc-home .gtcc-home-features > section:not([id]) .container > .grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .gtcc-home [data-hero-slider] [data-hero-slide] { padding-top: 1.6rem; }
+    .gtcc-home [data-hero-slider] h1 { font-size: clamp(1.78rem, 6.8vw, 2.55rem); }
+    .gtcc-home .gtcc-home-quick a { gap: .6rem; }
+    .gtcc-home :is(.gtcc-home-quick, .quick-links) a::after { right: 1rem; top: 1.15rem; }
+    .gtcc-home #programs .container > :is(.program-grid, div:has(> article)) {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .gtcc-home *,
+    .gtcc-home *::before,
+    .gtcc-home *::after { animation: none !important; transition: none !important; }
+}

@@ -1,0 +1,256 @@
+@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css");
+
+:root {
+    --gtcc-font: Pretendard, "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif;
+    --gtcc-ink: #182442;
+    --gtcc-muted: #4b5972;
+    --gtcc-blue: #254bb8;
+    --gtcc-bg: #fff;
+    --gtcc-panel: #f7f8fc;
+    --gtcc-feature: #edf0f8;
+    --gtcc-border: #e1e6f0;
+    --gtcc-focus: #254bb8;
+    --gtcc-action: #263a68;
+    --gtcc-action-hover: #19294f;
+    --gtcc-radius: 1.375rem;
+    --gtcc-field-radius: .75rem;
+    --gtcc-shadow: 0 8px 24px #28375d09;
+    --gtcc-gutter: clamp(1rem, 4vw, 3rem);
+    --gtcc-gap: clamp(.75rem, 1.7vw, 1.5rem);
+    --gtcc-section: clamp(2.6rem, 5vw, 4.75rem);
+    --gtcc-quick-blue: #e7efff;
+    --gtcc-quick-mint: #e3f4ec;
+    --gtcc-quick-lilac: #f0eafd;
+    --gtcc-quick-peach: #fbece3;
+    --gtcc-hero: radial-gradient(ellipse at 80% 10%, #fbedeb, transparent 55%),
+                 radial-gradient(ellipse at 67% 92%, #eaf0ff, transparent 60%), #fdfdff;
+}
+
+body.theme-dark,
+html[data-theme=dark] {
+    --gtcc-ink: #f1f5f9;
+    --gtcc-muted: #cbd5e1;
+    --gtcc-blue: #93c5fd;
+    --gtcc-bg: #17233a;
+    --gtcc-panel: #0f172a;
+    --gtcc-feature: #101c33;
+    --gtcc-border: #334155;
+    --gtcc-focus: #93c5fd;
+    --gtcc-action: #3359a0;
+    --gtcc-action-hover: #3d66b1;
+    --gtcc-shadow: 0 12px 35px #02061740;
+    --gtcc-quick-blue: #22385d;
+    --gtcc-quick-mint: #183c3b;
+    --gtcc-quick-lilac: #353051;
+    --gtcc-quick-peach: #452f3c;
+    --gtcc-hero: radial-gradient(ellipse at 80% 10%, #2f2844, transparent 62%), #151f35;
+}
+
+body[data-gtcc-page] {
+    background: var(--gtcc-panel);
+    color: var(--gtcc-ink);
+    font-family: var(--gtcc-font);
+}
+
+body[data-gtcc-page] main {
+    line-height: 1.65;
+    overflow-wrap: anywhere;
+    word-break: keep-all;
+}
+
+body[data-gtcc-page] :is(a, button, summary, input, select, textarea):focus-visible,
+body[data-gtcc-page] .table-responsive:focus-visible {
+    outline: 2px solid var(--gtcc-focus);
+    outline-offset: 3px;
+}
+
+/* Keep legacy grids, responsive media and control states on each page. */
+body[data-gtcc-page=detail] main > :is(.page-hero, .department-hero, .hero:not(.hero-slide)) {
+    --hero-background: var(--gtcc-hero);
+    --hero-text-color: var(--gtcc-ink);
+    --hero-body-color: var(--gtcc-muted);
+    --hero-ghost-color: var(--gtcc-blue);
+    --hero-ghost-border: var(--gtcc-border);
+    --hero-ghost-hover: var(--gtcc-quick-blue);
+    --badge-background: var(--gtcc-quick-blue);
+    --badge-color: var(--gtcc-blue);
+    --floating-card-bg: var(--gtcc-bg);
+    --floating-card-color: var(--gtcc-ink);
+    --floating-card-link: var(--gtcc-blue);
+    padding-block: clamp(2.65rem, 6vw, 5.65rem);
+    color: var(--gtcc-ink);
+    border-bottom: 1px solid var(--gtcc-border);
+}
+
+body[data-gtcc-page=detail] main > :is(.page-hero, .department-hero, .hero:not(.hero-slide)):not([style*="background"]) {
+    /* Some legacy conversion pages set their hero palette with !important. */
+    background: var(--gtcc-hero) !important;
+}
+
+body[data-gtcc-page=detail] main > :is(.page-hero, .department-hero, .hero:not(.hero-slide)) h1 {
+    color: var(--gtcc-ink) !important;
+    font-size: clamp(1.9rem, 4vw, 3.4rem);
+    line-height: 1.16;
+    letter-spacing: -.04em;
+    font-weight: 800;
+    text-wrap: balance;
+}
+
+body[data-gtcc-page=detail] main > :is(.page-hero, .department-hero, .hero:not(.hero-slide)) p {
+    color: var(--gtcc-muted) !important;
+}
+
+body[data-gtcc-page=detail] main > :is(.section, .department-section) {
+    padding-block: var(--gtcc-section);
+    background-color: transparent;
+}
+
+body[data-gtcc-page=detail] main > .department-section:nth-of-type(even) {
+    background: var(--gtcc-feature) !important;
+}
+
+body[data-gtcc-page=detail] main > .department-section:nth-of-type(odd) {
+    background: var(--gtcc-panel) !important;
+}
+
+body[data-gtcc-page=detail] main :is(.section-heading, .department-section) h2 {
+    font-size: clamp(1.55rem, 3.15vw, 2.45rem);
+    line-height: 1.22;
+    letter-spacing: -.035em;
+}
+
+body[data-gtcc-page] main :is(.detail-card, .program-card, .department-card, .career-card,
+                               .faculty-card, .educator-card, .profile-card, .highlight-card,
+                               .news-card, .lecture-card, .stat-card, .status-card, .guide-card,
+                               .resource-card, .info-card, .support-card, .contact-card,
+                               .admission-card, .floating-card, .department-hero__faculty) {
+    min-width: 0;
+    border: 1px solid var(--gtcc-border);
+    border-radius: var(--gtcc-radius);
+    background-color: var(--gtcc-bg);
+    color: var(--gtcc-ink);
+    box-shadow: var(--gtcc-shadow);
+}
+
+body[data-gtcc-page] main :is(.floating-card, .admission-card, .department-hero__faculty) {
+    background: var(--gtcc-bg);
+    backdrop-filter: none;
+}
+
+body[data-gtcc-page] main :is(.floating-card, .admission-card, .department-hero__faculty) :is(h2, h3, h4, p) {
+    color: inherit;
+}
+
+body[data-gtcc-page] main :is(.program-grid, .career-grid, .detail-grid, .resource-grid, .department-cards, .news-grid) {
+    gap: var(--gtcc-gap);
+}
+
+body[data-gtcc-page] main :is(.department-hero__label, .page-hero .badge, .hero:not(.hero-slide) .badge) {
+    border-radius: 100px;
+    background: var(--gtcc-quick-blue) !important;
+    color: var(--gtcc-blue) !important;
+    box-shadow: none;
+}
+
+body[data-gtcc-page] main .department-hero__label svg { color: var(--gtcc-blue); }
+
+body[data-gtcc-page] main .department-tabs__list {
+    gap: .5rem;
+    max-width: 100%;
+    border-color: var(--gtcc-border);
+    background: var(--gtcc-bg);
+    backdrop-filter: none;
+    box-shadow: var(--gtcc-shadow);
+}
+
+body[data-gtcc-page] main .department-tabs__list :is(a, button) {
+    border-radius: 100px;
+}
+
+body[data-gtcc-page] main :is(.btn.primary, form button[type=submit], form input[type=submit]),
+body[data-gtcc-page] .gtcc-header .gtcc-apply {
+    border-radius: 100px;
+    background: var(--gtcc-action);
+    color: #fff;
+    box-shadow: none;
+}
+
+body[data-gtcc-page] main :is(.btn.primary, form button[type=submit], form input[type=submit]):hover,
+body[data-gtcc-page] .gtcc-header .gtcc-apply:hover {
+    background: var(--gtcc-action-hover);
+    color: #fff;
+}
+
+body[data-gtcc-page=detail] main .btn.ghost {
+    border-color: var(--gtcc-border);
+    border-radius: 100px;
+    background: var(--gtcc-bg);
+    color: var(--gtcc-blue);
+}
+
+body[data-gtcc-page=detail] main .btn.ghost:hover { background: var(--gtcc-quick-blue); }
+
+body[data-gtcc-page] main form :is(input:not([type]), input[type=text], input[type=email], input[type=tel],
+                                    input[type=date], input[type=number], input[type=search], input[type=url],
+                                    input[type=password], select, textarea) {
+    max-width: 100%;
+    min-height: 2.75rem;
+    border: 1px solid var(--gtcc-border);
+    border-radius: var(--gtcc-field-radius);
+    background-color: var(--gtcc-bg);
+    color: var(--gtcc-ink);
+    font: inherit;
+}
+
+body[data-gtcc-page] main form input::placeholder,
+body[data-gtcc-page] main form textarea::placeholder { color: var(--gtcc-muted); opacity: .85; }
+body[data-gtcc-page] main form label { color: var(--gtcc-ink); min-width: 0; }
+body[data-gtcc-page] main form :is([type=checkbox], [type=radio]) { accent-color: var(--gtcc-blue); }
+
+body[data-gtcc-page] main :is(form, #subscribe .split > *) {
+    box-sizing: border-box;
+    min-width: 0;
+    max-width: 100%;
+}
+
+body[data-gtcc-page] main form.support-cta {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    border: 1px solid var(--gtcc-border);
+    border-radius: var(--gtcc-radius);
+    background: var(--gtcc-bg);
+}
+
+body[data-gtcc-page] main .table-responsive {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--gtcc-border);
+    border-radius: var(--gtcc-radius);
+    background: var(--gtcc-bg);
+}
+
+body[data-gtcc-page] main .data-table {
+    width: 100%;
+    margin: 0;
+    border: 0;
+    color: var(--gtcc-ink);
+    box-shadow: none;
+}
+
+body[data-gtcc-page] main .data-table thead {
+    background: var(--gtcc-quick-blue);
+    color: var(--gtcc-ink);
+}
+
+body[data-gtcc-page] main .data-table :is(th, td) {
+    padding: .8rem clamp(.7rem, 1.7vw, 1.25rem);
+    border-color: var(--gtcc-border);
+    word-break: normal;
+}
+
+body[data-gtcc-page] main .data-table tbody tr:nth-child(even) { background: var(--gtcc-panel); }
+
+@media (max-width: 640px) {
+    body[data-gtcc-page] main .table-responsive .data-table { min-width: 30rem; }
+}

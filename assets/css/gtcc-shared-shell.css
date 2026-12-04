@@ -1,0 +1,67 @@
+/* Shared header and footer layout. Color and typography come from design.css. */
+.gtcc-shell-container{width:min(100%,1280px);margin:0 auto;padding-inline:clamp(16px,3vw,30px);box-sizing:border-box}
+.gtcc-header.site-header{position:sticky;inset-block-start:0;z-index:40;background:var(--gtcc-bg);box-shadow:var(--gtcc-shadow);border-bottom:1px solid var(--gtcc-border);color:var(--gtcc-ink)}
+/* The include wrapper is the header’s parent, so make that wrapper sticky as well. */
+body>div:has(>.gtcc-header){position:sticky;inset-block-start:-34px;z-index:40}
+.gtcc-top{background:var(--gtcc-panel);color:var(--gtcc-muted);border-bottom:1px solid var(--gtcc-border);font-size:.78rem}
+.gtcc-top-inner{display:flex;align-items:center;gap:1.25rem;min-height:34px}
+.gtcc-top a,.gtcc-header a,.gtcc-footer a{color:inherit;text-decoration:none}
+.gtcc-top a:hover,.gtcc-header a:hover,.gtcc-footer a:hover{color:var(--gtcc-blue)}
+.gtcc-top a:focus-visible,.gtcc-header a:focus-visible,.gtcc-header summary:focus-visible,.gtcc-footer a:focus-visible{outline:2px solid var(--gtcc-focus);outline-offset:3px;border-radius:3px}
+body[data-gtcc-page] .gtcc-header .gtcc-header-inner{display:flex;align-items:center;justify-content:space-between;flex-flow:row nowrap;width:min(100%,1280px);max-width:none;margin-inline:auto;padding:0 clamp(1rem,3vw,1.875rem);gap:16px;min-height:74px;position:relative}
+.gtcc-header .gtcc-brand{display:flex;gap:10px;align-items:center;flex:none}
+.gtcc-brand img{object-fit:contain;flex:none;background:#fff;border-radius:8px;padding:3px}
+.gtcc-brand strong,.gtcc-brand small{display:block;line-height:1.25}
+.gtcc-brand strong{font-size:.96rem}.gtcc-brand small{letter-spacing:.04em;color:var(--gtcc-muted);font-size:.68rem}
+.gtcc-header ul,.gtcc-footer ul{list-style:none;margin:0;padding:0}
+.gtcc-nav>ul{display:flex;gap:5px;align-items:center}
+.gtcc-header summary{cursor:pointer;font-size:.9rem;font-weight:600;padding:9px 8px;border-radius:8px;white-space:nowrap}
+.gtcc-header .gtcc-nav-group > summary{display:flex;align-items:center;gap:.4rem;padding-inline:.8rem;list-style:none}
+.gtcc-header .gtcc-nav-group > summary::-webkit-details-marker{display:none}
+.gtcc-header .gtcc-nav-group > summary::after{content:"";width:.34rem;height:.34rem;margin-block-start:-.17rem;border:solid currentColor;border-width:0 1.35px 1.35px 0;transform:rotate(45deg)}
+.gtcc-header .gtcc-nav-group[open] > summary{color:var(--gtcc-blue);background:var(--gtcc-panel)}
+.gtcc-header .gtcc-nav-group[open] > summary::after{transform:translateY(.17rem) rotate(225deg)}
+.gtcc-header summary:hover,.gtcc-nav-link>a:hover{background:var(--gtcc-panel)}
+.gtcc-header .gtcc-nav-link>a{display:block;padding:9px 8px}
+.gtcc-actions{display:flex;align-items:center;gap:8px}
+.gtcc-header .gtcc-apply{display:inline-flex;justify-content:center;padding:9px 16px;font-size:.875rem;font-weight:700;white-space:nowrap}
+.gtcc-header .goog-te-gadget-simple{padding:0;border:0;background:transparent}
+.gtcc-header .google-translate a{display:inline-flex;align-items:center;padding:.36rem .6rem;border:1px solid var(--gtcc-border);border-radius:100px;font-size:.77rem;text-decoration:none}
+.gtcc-menu{position:absolute;top:calc(100% - 3px);left:50%;transform:translateX(-50%);width:min(680px,calc(100vw - 32px));max-height:min(70vh,600px);overflow:auto;background:var(--gtcc-bg);color:var(--gtcc-ink);border:1px solid var(--gtcc-border);border-radius:14px;box-shadow:0 16px 44px #0f172a29;padding:18px}
+.gtcc-menu-sections{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.gtcc-menu h3{font-size:.83rem;color:var(--gtcc-blue);margin:7px 0}
+.gtcc-menu li a{font-size:.85rem;display:block;padding:4px 0}
+.gtcc-menu-direct{font-size:.88rem;font-weight:700;display:inline-block;margin-bottom:5px}
+.gtcc-mobile{display:none}
+.gtcc-footer.site-footer{background:var(--gtcc-panel);color:var(--gtcc-muted);border-top:1px solid var(--gtcc-border);padding:42px 0 24px}
+.gtcc-footer .gtcc-footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:24px}
+.gtcc-footer .gtcc-footer-grid h3{font-size:1rem;margin:0 0 9px;color:var(--gtcc-ink)}
+.gtcc-footer .gtcc-footer-grid p,.gtcc-footer .gtcc-footer-grid li{margin:0 0 6px;font-size:.875rem}
+.gtcc-footer-tail{margin-top:25px;padding-top:16px;border-top:1px solid var(--gtcc-border);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:.78rem}
+.gtcc-footer-tail p{margin:0}
+.gtcc-footer-tail div{display:flex;flex-wrap:wrap;gap:12px}
+body[data-gtcc-page] .dark-mode-toggle{border:1px solid var(--gtcc-border);box-shadow:0 4px 16px #263a681a}
+@media(max-width:1080px){
+ body>div:has(>.gtcc-header){inset-block-start:0}
+ .gtcc-top{display:none}
+ body[data-gtcc-page] .gtcc-header .gtcc-header-inner{min-height:62px;gap:.375rem;padding-inline:.625rem}
+ .gtcc-nav,.gtcc-actions>.gtcc-apply{display:none}
+ .gtcc-mobile{display:block}
+ .gtcc-mobile>summary{list-style:none;padding:8px 7px}
+ .gtcc-mobile>summary::-webkit-details-marker{display:none}
+ .gtcc-mobile>nav{background:var(--gtcc-bg);color:var(--gtcc-ink);border:1px solid var(--gtcc-border);border-radius:12px;box-shadow:0 10px 32px #0f172a29;position:absolute;top:100%;right:12px;left:12px;max-height:75dvh;overflow:auto;padding:12px}
+ .gtcc-mobile .gtcc-menu{position:static;transform:none;width:auto;max-height:none;box-shadow:none;padding:12px;margin:4px 0 8px}
+ .gtcc-mobile .gtcc-menu-sections{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ .gtcc-mobile .gtcc-apply{margin-top:12px}
+}
+@media(max-width:540px){
+ .gtcc-header .gtcc-brand{gap:6px;min-width:0;flex-shrink:1}
+ .gtcc-brand img{width:32px;height:32px}
+ .gtcc-brand strong{font-size:.8rem}
+ .gtcc-brand small{font-size:.6rem}
+ .gtcc-footer .gtcc-footer-grid{grid-template-columns:1fr}
+}
+@media(max-width:600px){
+ body[data-gtcc-page] .dark-mode-toggle{justify-content:center;width:2.65rem;height:2.65rem;padding:0}
+ body[data-gtcc-page] .dark-mode-toggle__label{position:absolute;clip-path:inset(50%);white-space:nowrap}
+}
